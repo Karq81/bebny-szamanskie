@@ -997,6 +997,8 @@ $('lista').addEventListener('click', async (e) => {
 $('dodaj').addEventListener('click', () => otworzEdycje(null));
 $('anuluj').addEventListener('click', zamknijEdycje);
 
+// stały opis wpisywany przy dodawaniu nowego bębna – tekst Pawła, słowo w słowo
+const OPIS_STALY = "Bardzo lekki bęben jak na swoja wielkość.Potężne Gongowo -basowe brzmienie.Bardzo głęboki korpus wzmacnia brzmienie Dzieki możliwości szybkiego przestrajania bardzo duża skala dźwięków.Możliwość grania zarówno basowo - pałką jak i techniką palcową.\n\nPolecam ,to wyjątkowy bęben o ogromnej przestrzeni dźwiękowej .Uziemiający-Brzmieniem przenosi w \" Inny\" wymiar.\n\nW zestawie dwie pałki filcowe: basowa oraz twardsza do wyższych tonów.";
 function otworzEdycje(p) {
   if ($('tab-lista').hidden) zakladka('lista');
   edytowany = p;
@@ -1010,7 +1012,8 @@ function otworzEdycje(p) {
   $('f-cena-przed').value = p?.cena_przed ?? '';
   $('f-cena-30').value = p?.cena_najnizsza_30 ?? '';
   $('f-cechy').value = p?.cechy || '';
-  $('f-opis').value = p?.opis || '';
+  // nowy bęben: stały opis Pawła (cytat Dominika i zdanie „Każdy bęben jest jedyny…” strona dodaje sama)
+  $('f-opis').value = p ? (p.opis || '') : OPIS_STALY;
   wpiszTlum('f', p);
   $('f-film').value = p?.film || '';
   $('f-widoczny').checked = p ? p.widoczny : true;
