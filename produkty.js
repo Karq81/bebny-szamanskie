@@ -117,7 +117,10 @@
   function przyciski(p) {
     const btn = (rodzaj, klasa, tekst) => '<button type="button" class="btn ' + klasa + '" data-zapytaj="' + rodzaj + '">' + tekst + '</button>';
     if (p.status === 'dostepny' || p.status === 'na_zamowienie') {
-      return polecenie(p) + '<p class="pm-note">' + T('Każdy bęben jest jedyny w swoim rodzaju, dlatego przed zakupem zawsze rozmawiamy. Wyślij zgłoszenie – odezwę się, odpowiem na pytania, a gdy się zdecydujesz, zarezerwuję bęben dla Ciebie.') + '</p>' +
+      // gdy Paweł ma cytat Dominika albo to zdanie już w opisie – nie dokładamy drugi raz
+      const maCytat = /Dominik Muszyński/.test(p.opisPl || '');
+      const maNote = /Każdy bęben jest jedyny/.test(p.opisPl || '');
+      return (maCytat ? '' : polecenie(p)) + (maNote ? '' : '<p class="pm-note">' + T('Każdy bęben jest jedyny w swoim rodzaju, dlatego przed zakupem zawsze rozmawiamy. Wyślij zgłoszenie – odezwę się, odpowiem na pytania, a gdy się zdecydujesz, zarezerwuję bęben dla Ciebie.') + '</p>') +
         '<div class="pm-ctas">' + btn('kupno', 'btn-primary', p.status === 'na_zamowienie' ? T('Chcę zamówić') : T('Chcę kupić ten bęben')) +
         btn('pytanie', 'btn-outline', T('Mam pytanie')) + '</div>';
     }
@@ -189,7 +192,7 @@
 
   api('produkty?select=*&order=kolejnosc.asc,created_at.desc').then((lista) => {
     if (!lista.length) return;
-    lista.forEach((p) => { lokalnie(p, ['nazwa', 'cechy', 'opis']); p.zdjecia = (p.zdjecia || []).map(adresZdj); });
+    lista.forEach((p) => { p.opisPl = p.opis || ''; lokalnie(p, ['nazwa', 'cechy', 'opis']); p.zdjecia = (p.zdjecia || []).map(adresZdj); });
     // sprzedane na końcu listy
     produkty = lista.filter((p) => p.status !== 'sprzedany').concat(lista.filter((p) => p.status === 'sprzedany'));
     const kontener = document.getElementById('lista-produktow');
